@@ -1,12 +1,15 @@
 from fastapi import FastAPI
-
+from fastapi.middleware.cors import CORSMiddleware
+from server.middlewares import login
 
 app = FastAPI()
 
-@app.get("/")
-async def root():
-    return {"message" : "HelLo World"}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # Frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-@app.get("/test")
-async def stuff():
-    return {"message" : "pop"}
+app.include_router(login.router)
