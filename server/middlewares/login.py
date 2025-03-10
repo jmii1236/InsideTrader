@@ -2,9 +2,12 @@ import os
 from supabase import Client, create_client
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
+from dotenv import load_dotenv
 
-SUPBASE_URL = ''
-SUPABASE_KEY = ''
+load_dotenv()
+
+SUPBASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
 supabase: Client = create_client(SUPBASE_URL, SUPABASE_KEY)
 
