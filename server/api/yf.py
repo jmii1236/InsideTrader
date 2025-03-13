@@ -1,6 +1,7 @@
 import yfinance as yf
 import json
 import datetime as datetime
+import pandas as pd
 
 # try/except in yf.py function definitions -> handling errors specfic to functionality (e.g. issues related to stock data)
 
@@ -36,12 +37,16 @@ class Stock():
     
     def get_price_to_earnings_ratio(self):
         try:
-            return self.info.get("trailingPE")
+            stock_pe = self.info.get("trailingPE")
+            if(not stock_pe):
+                print('No P/E ratio available')
+                return None
+            return stock_pe
         except Exception as e:
             print(f"Error fetching PE ratio: {e}")
             return None
     
-    def get_year_to_date(self) -> int:
+    def get_year_to_date(self) -> float:
        try:
             stock_ytd = self.stock.history(period="ytd")
             if stock_ytd.empty:
@@ -56,16 +61,58 @@ class Stock():
            return None
    
     def print_info(self):
-        print
-    
-    def get_revenue_growth(self):
         return
     
-    def get_return_on_equity(self):
-        return
+    def get_revenue_growth(self) -> float:
+        try:
+            financials = self.stock.financials
+            if 'Total Revenue' in financials.index:
+                latest_rev = financials.loc['Total Revenue', financials.columns[0]]
+                previous_rev = financials.loc['Total Revenue', financials.columns[1]]
 
-if __name__=="__main__":
-    stock = Stock("PLTR")
+                if pd.isna(latest_rev) or pd.isna(previous_rev):
+                    print("Revenue data is NaN.")
+                    return None
+                
+                if previous_rev == 0: # no growth from 0
+                    print("Previous revenue is zero.")
+                    return None
+                
+                revenue_growth = ((latest_rev - previous_rev) / previous_rev) * 100
+                return round(revenue_growth, 2)
+            else:
+                print("Revenue data is unavailable.")
+        except Exception as e:
+            print(f"Error fetching revenue growth: {e}")
+            return None
     
-    print(stock.get_closing_prices())
+    def get_return_on_equity(self) -> float:
+        try:
+            financials = self.stock.financials
+            balancesheet = self.stock.balancesheet
+            pd.set_option('display.max_rows', None)
+            if 'Net Income' in financials.index and 'Stockholders Equity' in balancesheet.index:
+                net_income = financials.loc['Net Income', financials.columns[0]]
+                equity = balancesheet.loc['Stockholders Equity', balancesheet.columns[0]]
+
+                if pd.isna(net_income) or pd.isna(equity):
+                    print("Net income or stockholders equity is NaN.")
+                    return None
+
+                if equity == 0:
+                    print("Stockholders equity is zero.")
+                    return None
+                
+                return_on_equity = (net_income / equity) * 100
+                return round (return_on_equity, 2)
+            else:
+                print("ROE data is unavailable.")
+                return None
+        except Exception as e:
+            print(f"Error fetching return on equity: {e}")
+            return None
+
+if __name__ == "__main__":
+    stock = Stock("NIO")
     
+    print(stock.get_revenue_growth())
