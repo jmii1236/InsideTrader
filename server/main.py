@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from .api.yfinance import Stock
+from .api.yf import Stock
 import datetime as date
 
 app = FastAPI()

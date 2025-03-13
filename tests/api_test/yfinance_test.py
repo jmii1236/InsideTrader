@@ -1,7 +1,7 @@
 import unittest
 import os
 import sys
-from server.api.yfinance import Stock
+from server.api.yf import Stock
 
 class TestStock(unittest.TestCase):
     def setUp(self):
