@@ -10,7 +10,7 @@ class Stock():
     def __init__(self, stock_ticker):
         self.stock = yf.Ticker(stock_ticker)
         self.info = self.stock.info
-        self.financials =  self.stock.financials
+        self.financials = self.stock.financials
     
     def check_available(self) -> bool:
         try:
@@ -19,17 +19,17 @@ class Stock():
         except:
             return False
    
-    def get_opening_prices(self,period):
+    def get_opening_prices(self):
         try:
-            stock_opening = self.stock.history(period)['Open']
+            stock_opening = self.stock.history(period='max')['Open']
             return stock_opening
         except Exception as e:
             print(f"Error fetching opening prices: {e}")
             return None
     
-    def get_closing_prices(self,period):
+    def get_closing_prices(self):
         try:
-            stock_closing = self.stock.history(period)['Close']
+            stock_closing = self.stock.history(period='max')['Close']
             return stock_closing
         except Exception as e:
             print(f"Error fetching closing prices: {e}")
@@ -90,7 +90,6 @@ class Stock():
         try:
             financials = self.stock.financials
             balancesheet = self.stock.balancesheet
-            pd.set_option('display.max_rows', None)
             if 'Net Income' in financials.index and 'Stockholders Equity' in balancesheet.index:
                 net_income = financials.loc['Net Income', financials.columns[0]]
                 equity = balancesheet.loc['Stockholders Equity', balancesheet.columns[0]]
@@ -112,7 +111,38 @@ class Stock():
             print(f"Error fetching return on equity: {e}")
             return None
 
+    def get_high_prices(self):
+        try:
+            stock_high = self.stock.history(period='max')['High']
+            return stock_high
+        except Exception as e:
+            print(f"Error fetching high prices: {e}")
+            return None
+
+    def get_low_prices(self):
+        try:
+            stock_low = self.stock.history(period='max')['Low']
+            return stock_low
+        except Exception as e:
+            print(f"Error fetching low prices: {e}")
+            return None
+        
+    def get_adj_close_prices(self):
+        try:
+            stock_adj_close = yf.download("TSLA", auto_adjust=False)['Adj Close']
+            return stock_adj_close
+        except Exception as e:
+            print(f"Error fetching adj close prices: {e}")
+            return None
+        
+    def get_volume(self):
+        try:
+            stock_volume = self.stock.history(period='max')['Volume']
+            return stock_volume
+        except Exception as e:
+            print(f"Error fetching volume data: {e}")
+            return None
+
 if __name__ == "__main__":
-    stock = Stock("NIO")
-    
-    print(stock.get_revenue_growth())
+    stock = Stock("TSLA")
+    print(stock.get_volume())
