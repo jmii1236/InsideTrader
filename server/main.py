@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from .api.yf import Stock
 import datetime as date
 
+# try/except in main.py fastapi route handlers -> handling broder errors like invalid routes, bad user input, network/server errors
+
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
