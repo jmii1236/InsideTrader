@@ -31,36 +31,160 @@ async def get_sentiment_data():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/get_closing_prices")
-def get_closing_price():  # Made this async
+@app.get("/get_opening_prices/{ticker}")
+async def get_opening_prices(ticker:str):
     try:
-        stock = Stock("PLTR")
-    
-        stock_closing_prices = stock.get_closing_prices("1mo")
+        stock = Stock(ticker)
+        stock_opening_prices = stock.get_opening_prices()
+        
+        times = [date.strftime('%Y-%m-%d') for date in stock_opening_prices.index]
+        prices = [float(price) for price in stock_opening_prices.values]
+
+        stock_data = {
+            "times" : times,
+            "opening_prices" : prices
+        }
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_closing_prices/{ticker}")
+async def get_closing_prices(ticker:str):  # Made this async
+    try:
+        stock = Stock(ticker)
+        stock_closing_prices = stock.get_closing_prices()
         
         times = [date.strftime('%Y-%m-%d') for date in stock_closing_prices.index]
         prices = [float(price) for price in stock_closing_prices.values]
         
-        
         stock_data = {
-            "time" : times,
-            "closing_price" : prices
+            "times" : times,
+            "closing_prices" : prices
         }
-        
         return stock_data
-    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_price_to_earnings_ratio/{ticker}")
+async def get_price_to_earnings_ratio(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_pe_ratio = stock.get_price_to_earnings_ratio()
+
+        stock_data = {
+            "price_to_earnings_ratio" : stock_pe_ratio
+        }
+
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_year_to_date/{ticker}")
+async def get_year_to_date(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_ytd = stock.get_year_to_date()
+
+        stock_data = {
+            "year_to_date" : stock_ytd
+        }
+
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_revenue_growth/{ticker}")
+async def get_revenue_growth(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_revenue = stock.get_revenue_growth()
+
+        stock_data = {
+            "revenue_growth" : stock_revenue
+        }
+
+        return stock_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
-@app.get("/get_opening_prices")
-def get_opening_prices():
+@app.get("/get_return_on_equity/{ticker}")
+async def get_return_on_equity(ticker:str):
     try:
-        stock = Stock("PLTR")
-        
+        stock = Stock(ticker)
+        stock_return = stock.get_return_on_equity()
 
+        stock_data = {
+            "return_on_equity" : stock_return
+        }
 
-        
-        return 
+        return stock_data
     except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_high_prices/{ticker}")
+async def get_high_prices(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_high_prices = stock.get_high_prices()
         
+        times = [date.strftime('%Y-%m-%d') for date in stock_high_prices.index]
+        prices = [float(price) for price in stock_high_prices.values]
+        
+        stock_data = {
+            "times" : times,
+            "high_prices" : prices
+        }
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/get_low_prices/{ticker}")
+async def get_low_prices(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_low_prices = stock.get_low_prices()
+        
+        times = [date.strftime('%Y-%m-%d') for date in stock_low_prices.index]
+        prices = [float(price) for price in stock_low_prices.values]
+        
+        stock_data = {
+            "times" : times,
+            "low_prices" : prices
+        }
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/get_adj_closing_prices/{ticker}")
+async def get_adj_closing_prices(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_adj_closing_prices = stock.get_adj_close_prices()
+        
+        times = [date.strftime('%Y-%m-%d') for date in stock_adj_closing_prices.index]
+        prices = [float(price) for price in stock_adj_closing_prices.values]
+        
+        stock_data = {
+            "times" : times,
+            "adj_closing_prices" : prices
+        }
+        return stock_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/get_volume/{ticker}")
+async def get_volume(ticker:str):
+    try:
+        stock = Stock(ticker)
+        stock_volume = stock.get_volume()
+        
+        times = [date.strftime('%Y-%m-%d') for date in stock_volume.index]
+        volumes = [float(price) for price in stock_volume.values]
+        
+        stock_data = {
+            "times" : times,
+            "volumes" : volumes
+        }
+        return stock_data
+    except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

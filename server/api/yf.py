@@ -144,5 +144,5 @@ class Stock():
             return None
 
 if __name__ == "__main__":
-    stock = Stock("TSLA")
-    print(stock.get_volume())
+    stock = Stock("PLTR")
+    print(stock.get_high_prices())
