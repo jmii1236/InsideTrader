@@ -17,7 +17,7 @@ export default function LoginPage(){
             <div className="grid lg:grid-cols-[280px_1fr] items-center">
                 <Card className="space-y-10 p-10 text-center">
                     <span className="h-6 w-6">InsideTrader</span>
-
+                    
                     <Input  
                         name="Username"
                         placeholder="Username"/>

@@ -9,17 +9,6 @@ import { BarChart3, ChevronDown, Globe, Home, LayoutDashboard, LifeBuoy, Setting
 export default function Page() {
   return (
     <div className="min-h-screen bg-black text-white">
-      <div className="grid lg:grid-cols-[280px_1fr]">
-        <aside className="border-r bg-background/50 backdrop-blur">
-          <div className="flex h-16 items-center gap-2 border-b px-6">
-            <Wallet className="h-6 w-6" />
-            <span className="font-bold">InsideTrader</span>
-          </div>
-          <div className="px-4 py-4">
-            <Input placeholder="Search" className="bg-background/50" />
-          </div>
-          
-        </aside>
         <main className="p-6">
           <div className="mb-6 flex items-center justify-between">
             <div className="space-y-1">
@@ -33,17 +22,17 @@ export default function Page() {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <MetricsCard
-              title="Your Balance"
+              title="S&P 500"
               value="$74,892"
               change={{ value: "$1,340", percentage: "-2.1%", isPositive: false }}
             />
             <MetricsCard
-              title="Your Deposits"
+              title="Nasdaq 100"
               value="$54,892"
               change={{ value: "$1,340", percentage: "+13.2%", isPositive: true }}
             />
             <MetricsCard
-              title="Accrued Yield"
+              title="Dow 30"
               value="$20,892"
               change={{ value: "$1,340", percentage: "+1.2%", isPositive: true }}
             />
@@ -75,7 +64,6 @@ export default function Page() {
             <VaultTable />
           </div>
         </main>
-      </div>
     </div>
   )
 }
