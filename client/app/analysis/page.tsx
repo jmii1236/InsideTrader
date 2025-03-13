@@ -36,20 +36,20 @@ export default function stock_analysis(){
         fetch_closing_prices()
     }, [])
     return(
-        <div className='overflow-x-auto p-4'>
-            <table className='min-w-full border-collapse border-border-white text-white'>
-                <thead className='bg-black'>
+        <div className='overflow-x-auto p-4 max-w-full'>
+            <table className='w-full border-collapse border-border-white text-white'>
+            <tbody className='bg-black'>        
                     <th>
-                        <th className='border border-white px-4 py-2 text-left'>Date</th>
-                        <th className='border border-white px-4 py-2 text-left'>Closing Prices</th>
+                        <td className='border border-white px-4 py-2 text-left'>Date</td>
+                        <td className='border border-white px-4 py-2 text-left'>Closing Prices</td>
                     </th>
-                </thead>
-                <tbody>
                 {closing_prices.map((stock: stock) => (
-
-                ))
+                    <tr className="bg-black text-white" key={stock.time}>
+                        <td className='border border-white px-4 py-2'>{stock.time}</td>
+                        <td className='border border-white px-4 py-2'>{stock.closing_price}</td>
+                    </tr>
+                ))}
                 </tbody>
-
             </table>
 
         </div>

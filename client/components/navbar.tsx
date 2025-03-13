@@ -21,7 +21,7 @@ export function Nav(){
     }
 
     return(
-        <div className={`transition-all ease-in-out duration-300 ${navClosed ? 'w-20':'w-[280px]'}`}>
+        <div className={`transition-all ease-in-out duration-300 ${navClosed ? 'w-20':'w-[280px]'} h-screen`}>
             <div className="flex h-16 items-center gap-2 border-b px-6">
                     <Wallet className={`Logo h-6 w-6 `} onClick={CloseNavigation}/>
             </div>

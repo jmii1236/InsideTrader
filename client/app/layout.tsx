@@ -12,9 +12,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className= "grid lg:grid-cols-[auto_1fr]">
+        <div className= "flex lg:flex-cols-[auto_1fr] h-screen ">
           <Nav />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-visible">{children}</main>
         </div>
       </body>
     </html>
