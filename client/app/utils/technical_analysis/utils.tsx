@@ -1,5 +1,4 @@
 
-
 export interface closing_prices{
     time: Date,
     closing_price: number
@@ -24,6 +23,16 @@ export interface volume{
     time: Date,
     volume: number
 }
+
+export interface graph_info{
+    date: Date,
+    open: number,
+    high: number,
+    low: number,
+    close: number,
+    volume: number,
+}
+
 
 export async function get_closing_prices(ticker: string){
     const closing_prices: closing_prices[] = []
@@ -127,4 +136,23 @@ export async function get_volume(ticker: string){
     }
 
     return volume
+}
+
+export async function get_data(closing_prices: closing_prices[], opening_prices: opening_prices[],
+    high_prices: high_prices[], low_prices: low_prices[], volume: volume[]
+){
+    const data: graph_info[] = []
+    for(let i = 0; i < closing_prices.length; i++){
+        data.push({
+            date: closing_prices[i].time,
+            open: opening_prices[i].opening_price,
+            high: high_prices[i].high_price,
+            low: low_prices[i].low_price,
+            close: closing_prices[i].closing_price,
+            volume: volume[i].volume 
+        })
+    }
+
+    console.log(data)
+    return data;   
 }
