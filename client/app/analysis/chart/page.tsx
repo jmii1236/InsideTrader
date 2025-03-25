@@ -1,5 +1,5 @@
 "use client"
-import { AreaSeries, createChart, ColorType,CandlestickData} from "lightweight-charts";
+import { AreaSeries, createChart, ColorType, CandlestickData} from "lightweight-charts";
 import React, { useEffect, useRef } from 'react';
 
 
@@ -36,7 +36,7 @@ export const ChartComponent = props => {
             });
             chart.timeScale().fitContent();
             
-            const newSeries = chart.addSeries(AreaSeries, { lineColor, topColor: areaTopColor, bottomColor: areaBottomColor});
+            const newSeries = chart.addCandlestickSeries(AreaSeries, { lineColor, topColor: areaTopColor, bottomColor: areaBottomColor});
             newSeries.setData(data);
     
             window.addEventListener('resize', handleResize);
