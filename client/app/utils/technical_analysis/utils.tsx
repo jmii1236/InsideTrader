@@ -1,31 +1,31 @@
 
 export interface closing_prices{
-    time: Date,
-    closing_price: number
+    time: string,
+    value: number
 }
 
 export interface opening_prices{
-    time: Date,
-    opening_price: number
+    time: string,
+    value: number
 }
 
 export interface high_prices{
-    time: Date,
-    high_price: number
+    time: string,
+    value: number
 }
 
 export interface low_prices{
-    time: Date,
-    low_price: number
+    time: string,
+    value: number
 }
 
 export interface volume{
-    time: Date,
+    time: string,
     volume: number
 }
 
 export interface graph_info{
-    date: Date,
+    time: string,
     open: number,
     high: number,
     low: number,
@@ -47,7 +47,7 @@ export async function get_closing_prices(ticker: string){
         for (let i = 0; i < times_list.length; ++i){
             closing_prices.push({
                 time: times_list[i],
-                closing_price: closing_prices_list[i]
+                value: closing_prices_list[i]
             })
         }
         
@@ -68,7 +68,7 @@ export async function get_opening_prices(ticker: string){
         for(let i = 0; i < times_list.length; ++i){
             opening_prices.push({
                 time: times_list[i],
-                opening_price: prices_list[i]
+                value: prices_list[i]
             })
         }
     }
@@ -88,7 +88,7 @@ export async function get_high_prices(ticker: string){
         for(let i = 0; i < times_list.length; ++i){
             high_prices.push({
                 time: times_list[i],
-                high_price: prices_list[i]
+                value: prices_list[i]
             })
         }
     }
@@ -109,7 +109,7 @@ export async function get_low_prices(ticker: string){
         for(let i = 0; i < times_list.length; ++i){
             low_prices.push({
                 time: times_list[i],
-                low_price: prices_list[i]
+                value: prices_list[i]
             })
         }
     }
@@ -144,11 +144,11 @@ export async function get_data(closing_prices: closing_prices[], opening_prices:
     const data: graph_info[] = []
     for(let i = 0; i < closing_prices.length; i++){
         data.push({
-            date: closing_prices[i].time,
-            open: opening_prices[i].opening_price,
-            high: high_prices[i].high_price,
-            low: low_prices[i].low_price,
-            close: closing_prices[i].closing_price,
+            time: closing_prices[i].time,
+            open: opening_prices[i].value,
+            high: high_prices[i].value,
+            low: low_prices[i].value,
+            close: closing_prices[i].value,
             volume: volume[i].volume 
         })
     }

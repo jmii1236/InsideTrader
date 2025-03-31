@@ -183,7 +183,7 @@ async def get_volume(ticker:str):
         
         stock_data = {
             "times" : times,
-            "volumes" : volumes
+            "volume" : volumes
         }
         return stock_data
     except Exception as e:
