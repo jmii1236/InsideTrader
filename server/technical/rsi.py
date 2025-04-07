@@ -1,4 +1,4 @@
-
+from .technicalIndicator import technicalIndicator
 ''' notes:
 - relative strength index: identifies overbought and oversold conditions and generates potential buy/sell signals
 - measures speed and magnitude of recent price changes
@@ -8,9 +8,9 @@
 - rsi = 100 - (100/(1+RS)) = 100 - (100/(1+(average of upward price change/average of downward price change))), RS = average gain/loss over a specified period
 '''
 
-class rsi():
+class rsi(technicalIndicator):
   def __init__(self, period, oversold, overbought):
-    self.period = period
+    super().__init__(period)
     self.oversold = oversold
     self.overbought = overbought
     self.rsi_values = []
