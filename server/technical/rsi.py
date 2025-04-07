@@ -9,11 +9,13 @@
 '''
 
 class rsi():
-  def __init__(self, period):
+  def __init__(self, period, oversold, overbought):
     self.period = period
-    self.oversold = 30
-    self.overbought = 70
+    self.oversold = oversold
+    self.overbought = overbought
     self.rsi_values = []
+    self.gain = []
+    self.loss = []
 
   def calculate(self):
     '''steps:
@@ -29,30 +31,25 @@ class rsi():
       print(f"Not enough closing price data (need > 14 data points)")
       return []
     
-    gain = []
-    loss = []
-    
     for i in range(1, len(self.period)):
       change = self.period[i] - self.period[i - 1]
       if change > 0:
-        gain.append(change)
-        loss.append(0)
+        self.gain.append(change)
+        self.loss.append(0)
       elif change < 0:
-        loss.append(change)
-        gain.append(0)
+        self.loss.append(change)
+        self.gain.append(0)
       elif change == 0:
-        gain.append(0)
-        loss.append(0)
+        self.gain.append(0)
+        self.loss.append(0)
     
-    if len(loss) != len(gain) and len(loss) != len(self.period):
+    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.period):
       print(f"Error in calculation")
       return []
       
-    rsi_values = []
-
     for i in range(14, len(self.period)):
-      gain_average = sum(gain[i-14:i]) / 14
-      loss_average = sum(loss[i-14:i]) / 14
+      gain_average = sum(self.gain[i-14:i]) / 14
+      loss_average = sum(self.loss[i-14:i]) / 14
 
       if(loss_average == 0):
         rsi = 100
@@ -60,10 +57,37 @@ class rsi():
         rs = gain_average / loss_average
         rsi = 100 - (100 / (1 + rs))
 
-      rsi_values.append(rsi)
+      self.rsi_values.append(rsi)
 
-    self.rsi_values = rsi_values
     return self.rsi_values
   
-  def update(self):
-    return
+  # used to update rsi values if a new day[s] has passd?? 
+  def update(self, new_price):
+    self.period.append(new_price)
+    change = self.period[len(self.period)] - self.period[len(self.period) - 1]
+
+    if change > 0:
+      self.gain.append(change)
+      self.loss.append(0)
+    elif change < 0:
+      self.loss.append(change)
+      self.gain.append(0)
+    elif change == 0:
+      self.gain.append(0)
+      self.loss.append(0)
+    
+    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.period):
+      print(f"Error in calculation")
+      return []
+    
+    gain_average = sum(self.gain[len(self.gain)-14:len(self.gain)]) / 14
+    loss_average = sum(self.loss[len(self.loss)-14:len(self.loss)]) / 14
+
+    if(loss_average == 0):
+      rsi = 100
+    else:
+      rs = gain_average / loss_average
+      rsi = 100 - (100 / (1 + rs))
+
+    self.rsi_values.append(rsi)
+    return self.rsi_values
