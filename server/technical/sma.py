@@ -5,26 +5,26 @@ from .technicalIndicator import technicalIndicator
 '''
 
 class sma(technicalIndicator):
-  def __init__(self, period):
-    super().__init__(period)
+  def __init__(self, prices, length):
+    super().__init__(prices, length)
     self.sma_values = []
 
   def calculate(self):
-    if len(self.period) < 14:
-      print(f"Not enough closing price data (need > 14 data points)")
+    if len(self.prices) < self.length:
+      print(f"Not enough closing price data (need > {self.length} data points)")
       return []
     
-    for i in range(14, len(self.period)):
-      sma = sum(self.period[i-14:i]) / 14
+    for i in range(self.length, len(self.prices)):
+      sma = sum(self.prices[i-self.length:i]) / self.length
 
       self.sma_values.append(sma)
 
     return self.sma_values
 
   def update(self, new_value):
-    self.period.append(new_value)
+    self.prices.append(new_value)
 
-    sma = sum(self.period[len(self.period)-14:len(self.period)]) / 14
+    sma = sum(self.prices[len(self.prices)-self.length:len(self.prices)]) / self.length
 
     self.sma_values.append(sma)
 

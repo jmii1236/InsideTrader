@@ -9,8 +9,8 @@ from .technicalIndicator import technicalIndicator
 '''
 
 class rsi(technicalIndicator):
-  def __init__(self, period, oversold, overbought):
-    super().__init__(period)
+  def __init__(self, prices, length, oversold, overbought):
+    super().__init__(prices, length)
     self.oversold = oversold
     self.overbought = overbought
     self.rsi_values = []
@@ -27,12 +27,12 @@ class rsi(technicalIndicator):
     6. calculat rsi = 100 - (100/(1+(average of upward price change/average of downward price change)))
 
     '''
-    if len(self.period) < 14:
-      print(f"Not enough closing price data (need > 14 data points)")
+    if len(self.prices) < self.length:
+      print(f"Not enough closing price data (need > {self.length} data points)")
       return []
     
-    for i in range(1, len(self.period)):
-      change = self.period[i] - self.period[i - 1]
+    for i in range(1, len(self.prices)):
+      change = self.prices[i] - self.prices[i - 1]
       if change > 0:
         self.gain.append(change)
         self.loss.append(0)
@@ -43,13 +43,13 @@ class rsi(technicalIndicator):
         self.gain.append(0)
         self.loss.append(0)
     
-    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.period):
+    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.prices):
       print(f"Error in calculation")
       return []
       
-    for i in range(14, len(self.period)):
-      gain_average = sum(self.gain[i-14:i]) / 14
-      loss_average = sum(self.loss[i-14:i]) / 14
+    for i in range(self.length, len(self.prices)):
+      gain_average = sum(self.gain[i-self.length:i]) / self.length
+      loss_average = sum(self.loss[i-self.length:i]) / self.length
 
       if(loss_average == 0):
         rsi = 100
@@ -63,8 +63,8 @@ class rsi(technicalIndicator):
   
   # used to update rsi values if a new day[s] has passd?? 
   def update(self, new_price):
-    self.period.append(new_price)
-    change = self.period[len(self.period)] - self.period[len(self.period) - 1]
+    self.prices.append(new_price)
+    change = self.prices[len(self.prices)] - self.prices[len(self.prices) - 1]
 
     if change > 0:
       self.gain.append(change)
@@ -76,12 +76,12 @@ class rsi(technicalIndicator):
       self.gain.append(0)
       self.loss.append(0)
     
-    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.period):
+    if len(self.loss) != len(self.gain) and len(self.loss) != len(self.prices):
       print(f"Error in calculation")
       return []
     
-    gain_average = sum(self.gain[len(self.gain)-14:len(self.gain)]) / 14
-    loss_average = sum(self.loss[len(self.loss)-14:len(self.loss)]) / 14
+    gain_average = sum(self.gain[len(self.gain)-self.length:len(self.gain)]) / self.length
+    loss_average = sum(self.loss[len(self.loss)-self.length:len(self.loss)]) / self.length
 
     if(loss_average == 0):
       rsi = 100
