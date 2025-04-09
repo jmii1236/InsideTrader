@@ -11,6 +11,7 @@ from .technicalIndicator import technicalIndicator
 - ema vs sma: ema gives higher weights to recent prices, while the sma assigns equal weights to all values
 - ema more sensitive to latest price changes
 - interpretation: a rising ema = a support to price action, a falling ema = a resistance. investors look to buy when the price is near the rising ema and sell when the price is near the falling ema.
+- initial ema value is sma of the first day
 '''
 
 class ema(technicalIndicator):
@@ -19,7 +20,30 @@ class ema(technicalIndicator):
     self.ema_values = []
 
   def calculate(self):
-    pass
+    if len(self.prices) < self.length:
+      print(f"Not enough closing price data (need > {self.length} data points)")
+      return []
+    
+    multiplier = 2 / (self.length + 1)
 
-  def update(self):
-    pass
+    first_ema = sum(self.prices[0:self.length]) / self.length
+    self.ema_values.append(first_ema)
+
+    for i in range(self.length, len(self.prices)):
+      prev_ema = self.ema_values[-1]
+      ema = self.prices[i] * multiplier + prev_ema * (1 - multiplier)
+      self.ema_values.append(ema)
+
+    return self.ema_values
+
+
+  def update(self, new_value):
+    multiplier = 2 / (self.length + 1)
+    self.prices.append(new_value)
+    prev_ema = self.ema_values[-1]
+
+    ema = self.prices[len(self.prices)] * multiplier + prev_ema * (1 - multiplier)
+
+    self.ema_values.append(ema)
+
+    return self.ema_values
