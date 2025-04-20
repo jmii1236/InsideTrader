@@ -77,11 +77,55 @@ export default function stock_analysis(props : any) {
         data: data,
     });
 
-    const set_new_ticker = (event) =>  {
-        set_ticker(input)
-        event.preventDefault();
-    }
+    // change
+    // const set_new_ticker = (event) =>  {
+    //     event.preventDefault();
+    //     set_ticker(input);
+    // };
 
+    const set_new_ticker = async (event) => {
+        event.preventDefault();
+        const newTicker = input;
+        set_ticker(newTicker);
+    
+        const user_id = localStorage.getItem("user_id");
+        const access_token = localStorage.getItem("access_token");
+
+        if (!user_id || !access_token) return;
+        
+        // Insert the new ticker
+        try {
+            const response = await fetch("http://localhost:8000/add_ticker", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${access_token}`
+                },
+                body: JSON.stringify({
+                    ticker: newTicker,
+                    user_id
+                })
+            });
+            if (response.ok) {
+                alert('Ticker added successfully');
+            } else {
+                const data = await response.json();
+                alert('Error adding ticker');
+                console.log("Error response:", data);
+                console.log("HHHHH")
+
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error adding ticker');
+            console.log("PPPPP")
+
+        }
+    
+        set_input("");  // Clear input after submission
+    };
+    
+    // end chang
     const change_ticker = (event) => {
         
         set_input(event)

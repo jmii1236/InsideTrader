@@ -36,7 +36,7 @@ export interface graph_info{
 
 export async function get_closing_prices(ticker: string){
     const closing_prices: closing_prices[] = []
-    const response = await fetch(`http://0.0.0.0:8000/get_closing_prices/${ticker}`)
+    const response = await fetch(`http://localhost:8000/get_closing_prices/${ticker}`)
     const closing_prices_data = await response.json()
 
     
@@ -58,7 +58,7 @@ export async function get_closing_prices(ticker: string){
 export async function get_opening_prices(ticker: string){
     const opening_prices: opening_prices[] = []
 
-    const response = await fetch(`http://0.0.0.0:8000/get_opening_prices/${ticker}`)
+    const response = await fetch(`http://localhost:8000/get_opening_prices/${ticker}`)
     const opening_prices_data = await response.json()
 
     if(opening_prices_data != null){
@@ -78,7 +78,7 @@ export async function get_opening_prices(ticker: string){
 export async function get_high_prices(ticker: string){
     const high_prices: high_prices[] = []
 
-    const response = await fetch(`http://0.0.0.0:8000/get_high_prices/${ticker}`)
+    const response = await fetch(`http://localhost:8000/get_high_prices/${ticker}`)
     const high_prices_data = await response.json()
 
     if(high_prices_data != null){
@@ -99,7 +99,7 @@ export async function get_high_prices(ticker: string){
 export async function get_low_prices(ticker: string){
     const low_prices: low_prices[] = []
 
-    const response = await fetch(`http://0.0.0.0:8000/get_low_prices/${ticker}`)
+    const response = await fetch(`http://localhost:8000/get_low_prices/${ticker}`)
     const high_prices_data = await response.json()
 
     if(high_prices_data != null){
@@ -120,7 +120,7 @@ export async function get_low_prices(ticker: string){
 export async function get_volume(ticker: string){
     const volume: volume[] = []
 
-    const response = await fetch(`http://0.0.0.0:8000/get_volume/${ticker}`)
+    const response = await fetch(`http://localhost:8000/get_volume/${ticker}`)
     const volume_data = await response.json()
 
     if(volume_data != null){
