@@ -28,6 +28,14 @@ def login(user: LoginRequest):
             {"email": user.email, "password": user.password}
         )
     
+        if not response or not response.user:
+            raise HTTPException(status_code=400, detail="Invalid credentials")
+        # change
+        user_id = response.user.id
+        access_token = response.session.access_token  # Optional if you want to do JWT auth
+
+        return {"user_id": user_id, "access_token": access_token}
+        # end change
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -39,6 +47,14 @@ def register(user: RegisterRequest):
             "email": user.email,
             "password": user.password,
         })
+
+        # change
+        if not response or not response.user:
+            raise HTTPException(status_code=400, detail="Registration failed")
+
+        user_id = response.user.id
+        return {"user_id": user_id}
+        # end change
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

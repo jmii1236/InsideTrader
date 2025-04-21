@@ -12,48 +12,104 @@ export default function LoginPage(){
     const [newPassword, setNewPassword] = useState("");
     const [Error, setError] = useState("");
 
+    // change
+
+    // const handleLogin = async (e: React.FormEvent) => {
+    //     e.preventDefault();
+
+    //     const response = await fetch("http://localhost:8000/login", {
+    //         method: "POST",
+    //         headers: {
+    //             "Content-Type": "application/json",
+    //         },
+    //         body: JSON.stringify({ email: UserName, password: Password }),
+    //     });
+
+    //     if(response.ok) {
+    //         const data = await response.json();
+    //         setError("");
+    //         /* redirct */
+    //     } else {
+    //         const data = await response.json();
+    //         setError(data.detail || "Login failed");
+    //     }
+    // };
+
     const handleLogin = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        const response = await fetch("http://localhost:8000/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ email: UserName, password: Password }),
-        });
-
-        if(response.ok) {
-            const data = await response.json();
-            setError("");
-            /* redirct */
-        } else {
-            const data = await response.json();
-            setError(data.detail || "Login failed");
-        }
-    };
-
-    const handleCreateAccount = async (e: React.FormEvent) => {
-        e.preventDefault();
-    
-        /* Handle account creation (POST to /register) */
-        const response = await fetch("http://localhost:8000/register", {
+      e.preventDefault();
+  
+      const response = await fetch("http://localhost:8000/login", {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
+              "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email: UserName, password: Password }),
+      });
+  
+      const data = await response.json();
+  
+      if(response.ok) {
+          setError("");
+  
+          // Save user ID and token in localStorage
+          localStorage.setItem("user_id", data.user_id);
+          localStorage.setItem("access_token", data.access_token); // optional
+  
+          // Redirect to dashboard
+          window.location.href = "/analysis"; // replace with your route
+      } else {
+          setError(data.detail || "Login failed");
+      }
+    };
+  
+    // const handleCreateAccount = async (e: React.FormEvent) => {
+    //     e.preventDefault();
+    
+    //     /* Handle account creation (POST to /register) */
+    //     const response = await fetch("http://localhost:8000/register", {
+    //       method: "POST",
+    //       headers: {
+    //         "Content-Type": "application/json",
+    //       },
+    //       body: JSON.stringify({ email: newUserName, password: newPassword }),
+    //     });
+    
+    //     if (response.ok) {
+    //       const data = await response.json();
+    //       setError("Account created successfully");
+    //       /* Redirect to login or show success message */
+    //     } else {
+    //       const data = await response.json();
+    //       setError(data.detail || "Account creation failed");
+    //     }
+    // };
+
+    const handleCreateAccount = async (e: React.FormEvent) => {
+      e.preventDefault();
+  
+      const response = await fetch("http://localhost:8000/register", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/json",
           },
           body: JSON.stringify({ email: newUserName, password: newPassword }),
-        });
-    
-        if (response.ok) {
-          const data = await response.json();
+      });
+  
+      const data = await response.json();
+  
+      if (response.ok) {
           setError("Account created successfully");
-          /* Redirect to login or show success message */
-        } else {
-          const data = await response.json();
+  
+          // Save user ID if you want
+          localStorage.setItem("user_id", data.user_id);
+  
+          // redirect to dash
+          window.location.href = "/analysis";
+      } else {
           setError(data.detail || "Account creation failed");
-        }
+      }
     };
+    // end change
 
     return (
         <div className="min-h-screen bg-black text-whites grid justify-items-center">
