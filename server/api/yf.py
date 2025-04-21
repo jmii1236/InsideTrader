@@ -142,7 +142,34 @@ class Stock():
         except Exception as e:
             print(f"Error fetching volume data: {e}")
             return None
+        
+    def get_current_price(self) -> int:
+        try:
+            stock_current_price = self.stock.info["regularMarketPrice"]
+        except Exception as e:
+            print(f"Error fetching current stock price data: {e}")
+            return None
+        return stock_current_price
 
+    def get_percentage_change(self,period : str):
+        try:
+            stock_current_price = self.get_current_price()
+            stock_price_from_period = self.stock.history(period=period, interval="1d")
+            price_from_period = stock_price_from_period["Close"][-2]
+            return round((stock_current_price - price_from_period)/ price_from_period * 100,2)
+        except Exception as e:
+            print(f"Error fetching percentage stock price data: {e}")
+            
+    def get_previous_close(self, period :str ) -> float:
+        try:
+            stock_history = self.stock.history(period=period)
+            previous_close = stock_history['Close'].iloc[-2]
+            return round(float(previous_close),2)
+        except Exception as e:
+            print(f"Error fetching previous close price: {e}")
+            return None
+        
+    
 if __name__ == "__main__":
     stock = Stock("PLTR")
     print(stock.get_high_prices())

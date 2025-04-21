@@ -1,4 +1,4 @@
-class technicalIndicator():
+class TechnicalIndicator():
   def __init__(self, prices, length):
     self.prices = prices
     self.length = length

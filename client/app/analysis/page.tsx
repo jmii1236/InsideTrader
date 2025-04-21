@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef} from 'react'
 import { closing_prices, get_closing_prices, get_opening_prices, 
     opening_prices, high_prices, low_prices, volume,
-    get_high_prices, get_low_prices, get_volume, graph_info} from '@/app/utils/technical_analysis/utils';
+    get_high_prices, get_low_prices, get_volume, graph_info} from '@/app/utils/stock';
 import { AreaSeries, createChart, ColorType} from "lightweight-charts";
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -52,12 +52,10 @@ export const ChartComponent = props=> {
         [data, backgroundColor, textColor, lineColor, areaTopColor, areaBottomColor]
     )
     
-
     return (
         <div ref={chartContainerRef}/>
     );
 };
-
 
 
 export default function stock_analysis(props : any) {
@@ -92,7 +90,7 @@ export default function stock_analysis(props : any) {
             setIsLoaded(false); 
                 // fetches the data in parallel
             const [closing, opening, high, low, vol] = await Promise.all([
-                get_closing_prices(ticker   ),
+                get_closing_prices(ticker),
                 get_opening_prices(ticker),
                 get_low_prices(ticker),
                 get_high_prices(ticker),

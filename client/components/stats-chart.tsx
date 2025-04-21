@@ -1,23 +1,32 @@
 "use client"
 
 import { Line, LineChart, ResponsiveContainer, Tooltip } from "recharts"
-
-const data = [
-  { date: "Mar", value: 300 },
-  { date: "Apr", value: 350 },
-  { date: "May", value: 200 },
-  { date: "Jun", value: 400 },
-  { date: "Jul", value: 300 },
-  { date: "Aug", value: 200 },
-  { date: "Sep", value: 450 },
-  { date: "Oct", value: 500 },
-  { date: "Nov", value: 480 },
-  { date: "Dec", value: 400 },
-  { date: "Jan", value: 350 },
-  { date: "Feb", value: 400 },
+import { get_closing_prices, get_data } from "@/app/utils/stock"
+import { useEffect, useState } from "react"
+const default_data = [
+  { time: "Mar", value: 300 },
+  { time: "Mar", value: 300 },
+  { time: "Mar", value: 300 },
+  { time: "Mar", value: 300 },
+  { time: "Mar", value: 300 },
+  { time: "Mar", value: 300 },
 ]
-
-export function StatsChart() {
+interface StatsChartProps {
+  ticker : string,
+}
+export function StatsChart({ ticker } : { ticker : string}) {
+  const [data, set_data] = useState(default_data)
+  
+  useEffect (() =>
+  {
+    const fetchData = async () => {
+      const [prices] = await Promise.all(
+        [get_closing_prices(ticker)]
+      )
+      set_data(prices)
+    }
+    fetchData();
+  },[ticker])
   return (
     <div className="h-[300px] w-full">
       <ResponsiveContainer width="100%" height="100%">

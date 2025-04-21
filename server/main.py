@@ -188,3 +188,36 @@ async def get_volume(ticker:str):
         return stock_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/get_current_price/{ticker}")
+async def get_current_price(ticker: str):
+    try:
+        stock = Stock(ticker)
+        current_price = {
+            "current_price" : stock.get_current_price()
+        }
+        return current_price
+    except Exception as e:
+        raise HTTPException(status_code= 500, detail=str(e))
+
+@app.get("/get_percentage_from_period/{ticker}/{period}")
+async def get_percentage_from_period(ticker:str, period: str):
+    try:
+        stock = Stock(ticker)
+        
+        percentage_change = {
+            "percentage_change" : stock.get_percentage_change(period)
+        }
+        return percentage_change
+    except Exception as e:
+        
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/get_previous_close/{ticker}/{period}")
+async def get_previous_close(ticker: str, period: str):
+    try:
+        stock = Stock(ticker)
+        previous_close = stock.get_previous_close(period)
+        return previous_close
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

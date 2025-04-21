@@ -38,9 +38,9 @@ export async function get_closing_prices(ticker: string){
     const closing_prices: closing_prices[] = []
     const response = await fetch(`http://0.0.0.0:8000/get_closing_prices/${ticker}`)
     const closing_prices_data = await response.json()
-
-    
-    if (closing_prices_data != null){
+    console.log(closing_prices_data)
+    console.log(closing_prices_data)
+    if (closing_prices_data.times != null){
         const times_list = closing_prices_data.times
         const closing_prices_list = closing_prices_data.closing_prices
 
@@ -92,7 +92,6 @@ export async function get_high_prices(ticker: string){
             })
         }
     }
-
     return high_prices
 }
 
@@ -113,7 +112,6 @@ export async function get_low_prices(ticker: string){
             })
         }
     }
-
     return low_prices
 }
 
@@ -134,7 +132,6 @@ export async function get_volume(ticker: string){
             })
         }
     }
-
     return volume
 }
 
@@ -155,4 +152,32 @@ export async function get_data(closing_prices: closing_prices[], opening_prices:
 
     console.log(data)
     return data;   
+}
+
+export async function get_current_price(ticker: string)    {
+    const response = await fetch(`http://0.0.0.0:8000/get_current_price/${ticker}`)
+    const data = await response.json()
+
+    const current_price = data.current_price;
+    return current_price;
+}
+
+export async function get_percentage_period(ticker:string, period:string){
+    const response = await fetch(`http://0.0.0.0:8000/get_percentage_from_period/${ticker}/${period}`)
+    const data = await response.json()
+
+    const percentage_change = data.percentage_change
+
+    return percentage_change
+  }
+
+  export async function get_previous_close(ticker: string, period : string) {
+    try {
+        const response = await fetch(`http://0.0.0.0:8000/get_previous_close/${ticker}/${period}`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching previous close:', error);
+        return 0;
+    }
 }
