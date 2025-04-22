@@ -9,6 +9,7 @@ import { BarChart3, ChevronDown, Globe, Home, LayoutDashboard, LifeBuoy, Setting
 import { useState, useEffect} from "react"
 import { get_current_price, get_percentage_period ,get_previous_close} from '@/app/utils/stock';
 import { getDate } from "@/app/utils/utils"
+
 export default function Page() {
   const [spy_price, set_spy_price] = useState(0)
   const [qqq_price, set_qqq_price] = useState(0)
@@ -71,7 +72,6 @@ export default function Page() {
       const dowChange = dow_current_price - dow_previous;
       set_dow_dollar_change(Number(dowChange.toFixed(2)));
 
-      
     }
     
     fetchData()

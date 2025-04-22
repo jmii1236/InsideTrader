@@ -7,7 +7,7 @@ import { AreaSeries, createChart, ColorType} from "lightweight-charts";
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
-export const ChartComponent = props=> {
+export const ChartComponent = props => {
     const {
         data,
         colors: {
@@ -75,55 +75,40 @@ export default function stock_analysis(props : any) {
         data: data,
     });
 
-    // change
-    // const set_new_ticker = (event) =>  {
-    //     event.preventDefault();
-    //     set_ticker(input);
-    // };
-
-    const set_new_ticker = async (event) => {
+    const set_new_ticker = async (event: any) => {
         event.preventDefault();
-        const newTicker = input;
-        set_ticker(newTicker);
+        let token = localStorage.getItem("access_token");
+        const userId = localStorage.getItem("user_id");
+        const refreshToken = localStorage.getItem("refresh_token");
     
-        const user_id = localStorage.getItem("user_id");
-        const access_token = localStorage.getItem("access_token");
-
-        if (!user_id || !access_token) return;
-        
-        // Insert the new ticker
+        if (!token || !userId) {
+            console.error("No authentication credentials found");
+            return;
+        }
+    
         try {
-            const response = await fetch("http://localhost:8000/add_ticker", {
+            console.log("Sending request with token:", token);
+            let response = await fetch("http://localhost:8000/add_ticker", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${access_token}`
+                    "Authorization": `Bearer ${token}`
                 },
                 body: JSON.stringify({
-                    ticker: newTicker,
-                    user_id
+                    "ticker": input,
+                    "user_id": userId
                 })
             });
-            if (response.ok) {
-                alert('Ticker added successfully');
-            } else {
-                const data = await response.json();
-                alert('Error adding ticker');
-                console.log("Error response:", data);
-                console.log("HHHHH")
 
+            if (!response.ok) {
+                throw new Error("Failed to add ticker");
             }
         } catch (error) {
-            console.error('Error:', error);
-            alert('Error adding ticker');
-            console.log("PPPPP")
-
+            console.error("Error adding ticker:", error);
+            window.location.href = "/login"
         }
-    
-        set_input("");  // Clear input after submission
     };
     
-    // end chang
     const change_ticker = (event) => {
         
         set_input(event)

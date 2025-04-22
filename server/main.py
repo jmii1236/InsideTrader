@@ -1,6 +1,5 @@
-from fastapi import FastAPI, HTTPException, Depends, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.security import OAuth2PasswordBearer
 from .api.yf import Stock
 import datetime as date
 from pydantic import BaseModel
@@ -10,17 +9,17 @@ from dotenv import load_dotenv
 from .middlewares.login import router
 
 load_dotenv()
-# try/except in main.py fastapi route handlers -> handling broder errors like invalid routes, bad user input, network/server errors
-
 app = FastAPI()
+
+app.include_router(router)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # In production, replace with your frontend URL
+    allow_origins=["*"],  # In production, replace with your frontend URL
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.include_router(router)
 
 
 SUPBASE_URL = os.getenv("SUPABASE_URL")
@@ -202,62 +201,7 @@ async def get_volume(ticker:str):
         return stock_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
-class TickerRequest(BaseModel):
-    ticker: str
-    user_id: str
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
-
-def verify_token(token: str = Depends(oauth2_scheme)):
-    try:
-        # Use Supabase's JWT decoding method
-        user = supabase.auth.api.get_user(token)
-        if user is None:
-            raise HTTPException(status_code=401, detail="Invalid or expired token")
-        return user
-    except Exception as e:
-        raise HTTPException(status_code=401, detail="Invalid or expired token")
-
-@app.post("/add_ticker")
-async def add_ticker(request: TickerRequest, user: dict = Depends(verify_token)):
-    ticker = request.ticker
-    user_id = request.user_id  # This should match user.id if passed from the frontend
-
-    if not ticker or not user_id:
-        raise HTTPException(status_code=400, detail="Missing ticker or user_id")
-
-    try:
-        response = supabase.from_('recent_tickers').insert([{'user_id': user_id, 'ticker': ticker}]).execute()
-        if response.error:
-            raise HTTPException(status_code=500, detail=f"Supabase insert failed: {response.error['message']}")
-
-        # return {"message": "Ticker added successfully"}
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Supabase insert failed: {str(e)}")
-
-    if response.error:
-        raise HTTPException(status_code=500, detail=response.error.message)
-
-    # Fetch all tickers for this user
-    tickers_response = supabase.from_('recent_tickers').select('id, created_at').eq('user_id', user_id).order('created_at', {'ascending': False}).execute()
-
-    if tickers_response.error:
-        raise HTTPException(status_code=500, detail=tickers_response.error.message)
-
-    all_tickers = tickers_response.data
-
-    # If more than 5, delete the oldest ones
-    if len(all_tickers) > 5:
-        tickers_to_delete = all_tickers[5:]
-        ids_to_delete = [t['id'] for t in tickers_to_delete]
-        delete_response = supabase.from_("recent_tickers").delete().in_("id", ids_to_delete).execute()
-
-        if delete_response.error:
-            raise HTTPException(status_code=500, detail=delete_response.error.message)
-
-    return {"message": "Ticker added successfully"}
 
 
 @app.get("/get_current_price/{ticker}")
