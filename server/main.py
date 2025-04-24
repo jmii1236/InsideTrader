@@ -8,10 +8,27 @@ import os
 from dotenv import load_dotenv
 from .middlewares.login import router
 
+
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from webdriver_manager.chrome import ChromeDriverManager
+import asyncio
+import time
+
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+# options = Options()
+# options.headless = True
+
+
+
 load_dotenv()
 app = FastAPI()
 
 app.include_router(router)
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -236,3 +253,56 @@ async def get_previous_close(ticker: str, period: str):
         return previous_close
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/company_research")
+async def get_company_link(company_symbol: str):
+    # Basic sanitation: uppercase the symbol
+    symbol = company_symbol.upper()
+
+    # Construct URL to Yahoo Finance page for company symbol
+    url = f"https://finance.yahoo.com/quote/{symbol}"
+
+    return {"investor_page_url": url}
+# def scrape_company_data(company_name: str):
+#     options = Options()
+#     options.headless = True
+#     options.add_argument("--no-sandbox")
+#     options.add_argument("--disable-dev-shm-usage")
+#     # optionally add user-agent headers or other chrome options here
+
+#     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+
+#     try:
+#         # Navigate to Google search for the company name
+#         query = f"{company_name} stock"
+#         url = f"https://www.google.com/search?q={query}"
+#         driver.get(url)
+
+#         wait = WebDriverWait(driver, 10)
+
+#         # Wait for and find the element with relevant company data
+#         element = wait.until(EC.presence_of_element_located((By.XPATH, "//div[@class='BNeawe iBp4i AP7Wnd']")))
+
+#         # Extract the text or other info
+#         text = element.text
+
+#         # Return or parse as you need
+#         return {"company_info": text}
+
+#     except Exception as e:
+#         print(f"Exception during scrape: {e}")
+#         return {"error": str(e)}
+
+#     finally:
+#         driver.quit()
+
+# @app.post("/company_research")
+# async def get_company_data(request: CompanyRequest):
+#     company_name = request.companyName
+#     print(f"Scraping data for: {company_name}")
+
+#     loop = asyncio.get_event_loop()
+#     data = await loop.run_in_executor(None, scrape_company_data, company_name)
+#     if not data or data.get("summary") == "":
+#         raise HTTPException(status_code=404, detail="No company data found")
+#     return data
