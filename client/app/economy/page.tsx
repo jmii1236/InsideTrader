@@ -1,16 +1,33 @@
 "use client"
 import { useState, useEffect } from 'react';
 import { Search, Bell } from 'lucide-react';
+import { get_economy_news } from '@/app/utils/macro'
 
 interface news_items {
-    id: number;
+    article_id: number;
     title: string;
-    source: string;
-    time: string;
-    summary: string;
-    imageUrl: string;
-    category: 'economy';
-    // i only have one cat here, but more can be added like tech, business, etc.
+    link: string;
+    keywords: string[];
+    description: string;
+    content: string;
+    pubDate: string;
+    pubDateTZ: string,
+    image_url: string,
+    video_url: string,
+    source_id: string,
+    source_name :string,
+    source_priority : number,
+    source_url: string,
+    source_icon: string,
+    language: string,
+    country: string[],
+    category: string,
+    sentiment: "ONLY AVAILABLE IN PROFESSIONAL AND CORPORATE PLANS",
+    sentiment_stats: "ONLY AVAILABLE IN PROFESSIONAL AND CORPORATE PLANS",
+    ai_tag: "ONLY AVAILABLE IN PROFESSIONAL AND CORPORATE PLANS",
+    ai_region: "ONLY AVAILABLE IN CORPORATE PLANS",
+    ai_org: "ONLY AVAILABLE IN CORPORATE PLANS",
+    duplicate: false
 }
 
 interface market_info {
@@ -24,21 +41,8 @@ interface market_info {
 export default function EconomyNews() {
     const [isLoaded, setIsLoaded] = useState(false);
     const [activeCategory, setActiveCategory] = useState('all');
-    const [newsItems, set_newsItems] = useState<news_items[]>([
-      // ex news story
-        {
-            id: 1,
-            title: "Fed holds rates steady, signals caution on inflation path",
-            source: "Financial Times",
-            time: "2h ago",
-            summary: "Federal Reserve officials voted unanimously to maintain interest rates at their current level, citing persistent inflation concerns despite recent positive economic data.",
-            imageUrl: "/api/placeholder/120/90",
-            category: 'economy'
-        },
-        
-    ]);
+    const [newsItems, setNewsItem] = useState<news_items[]>([]);
     
-    // ex market data 
     const [marketData, set_marketData] = useState<market_info[]>([
         { name: "S&P 500", price: "5,278.12", change: "+12.48", changePercent: "+0.24%", isPositive: true },
         { name: "Dow 30", price: "39,104.67", change: "-87.21", changePercent: "-0.22%", isPositive: false },
@@ -58,13 +62,12 @@ export default function EconomyNews() {
     }
 
     useEffect(() => {
-        //!Testing needs to modify
         const fetchData = async () => {
-            // fetch data from api, backend responsibility 
-            console.log("fetching data here")
+            const news = await get_economy_news();
+            
+            setNewsItem(news)
         }
         fetchData()
-            // make sure to catch any error
             .catch(console.error);
 
         filterTheNewsCats()
@@ -110,7 +113,6 @@ export default function EconomyNews() {
                       className={`pb-2 ${activeCategory === 'all' ? 'text-yellow-400 border-b-2 border-yellow-400 font-medium' : 'text-gray-400'}`} >
                       All News
                   </button>
-                  
               </div>
           </div>
 
@@ -169,7 +171,7 @@ export default function EconomyNews() {
                           Top News
                       </h2>
                       <div className="space-y-6">
-                          {newsItems.map((news, index) => {
+                          {newsItems?.map((news, index) => {
                               // Only show news matching the selected category
                               if (activeCategory !== 'all' && news.category !== activeCategory) {
                                   return null;
@@ -177,31 +179,31 @@ export default function EconomyNews() {
 
                               return (
                                   <div 
-                                      key={news.id}
+                                      key={news.article_id}
                                       className={`flex flex-col sm:flex-row border-b border-gray-700 pb-6 hover:bg-gray-700 rounded-lg p-3 transition-opacity duration-300 ease-in-out ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
                                       style={{ transitionDelay: `${300 + (index * 100)}ms` }}
                                   >
                                       <div className="flex-shrink-0 sm:mr-6 mb-4 sm:mb-0">
                                           <img 
-                                              src={news.imageUrl} 
+                                              src={news.image_url} 
                                               alt={news.title} 
                                               className="w-full sm:w-30 h-24 rounded-lg object-cover"
                                           />
                                       </div>
                                       <div className="flex-1 overflow-hidden">
                                           <div className="flex flex-wrap items-center text-sm text-gray-400 mb-1">
-                                              <span className="mr-2">{news.source}</span>
+                                              <span className="mr-2">{news.source_name}</span>
                                               <span>•</span>
-                                              <span className="ml-2">{news.time}</span>
+                                              <span className="ml-2">{news.pubDate}</span>
                                               <span className="ml-2 px-2 py-0.5 rounded-full bg-black text-xs">
-                                                  {news.category.charAt(0).toUpperCase() + news.category.slice(1)}
+                                                  {news.category}
                                               </span>
                                           </div>
                                           <h3 className="text-lg font-bold mb-2 hover:text-yellow-400 cursor-pointer truncate">
                                               {news.title}
                                           </h3>
                                           <p className="text-gray-300 line-clamp-3">
-                                              {news.summary}
+                                              {news.description}
                                           </p>
                                       </div>
                                   </div>

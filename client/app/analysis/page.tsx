@@ -79,13 +79,12 @@ export default function stock_analysis(props : any) {
         event.preventDefault();
         let token = localStorage.getItem("access_token");
         const userId = localStorage.getItem("user_id");
-        const refreshToken = localStorage.getItem("refresh_token");
-    
         if (!token || !userId) {
             console.error("No authentication credentials found");
             return;
         }
-    
+        set_ticker(input)
+        
         try {
             console.log("Sending request with token:", token);
             let response = await fetch("http://localhost:8000/add_ticker", {

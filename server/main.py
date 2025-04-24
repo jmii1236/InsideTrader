@@ -7,12 +7,15 @@ from supabase import create_client, Client
 import os
 from dotenv import load_dotenv
 from .middlewares.login import router
+from .api.macro.news import router
+from .api.x import router
 
 load_dotenv()
 app = FastAPI()
 
 app.include_router(router)
-
+app.include_router(router, prefix="/news")
+app.include_router(router, prefix="/sentiment")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # In production, replace with your frontend URL
