@@ -54,17 +54,22 @@ export function Nav(){
                         </Link>
                     </Button>
                     <Button variant="ghost" className="w-full justify-start gap-2" >
-
                         <Link className="w-full justify-start gap-2 inline-flex items-center" href="/sentiment">
                             <Brain />
                             Sentiment
                         </Link>
                     
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start gap-2">
+                    {/* <Button variant="ghost" className="w-full justify-start gap-2">
                         <Building2 className="h-4 w-4" />
                         Company Research
                     <ChevronDown className="ml-auto h-4 w-4" />
+                    </Button> */}
+                    <Button variant="ghost">
+                        <Link className="justify-start gap-2 inline-flex items-center" href="/company_research">
+                            <Globe className="h-4 w-4" />
+                            Company Research                          
+                        </Link>
                     </Button>
                     <Button variant="ghost" className="w-full justify-start gap-2">
                         <LifeBuoy className="h-4 w-4" />
